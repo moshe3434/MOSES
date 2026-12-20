@@ -17,21 +17,35 @@
 <h2>הורדת הפונט</h2>
 <small>להתקנה ביישום תומך בחרו TTF או OTF. לאתר בחרו WOFF2.</small>
 <div class="row"><a class="file main" download href="MOSES-Regular.ttf">TTF ↓</a><a class="file" download href="MOSES-Regular.otf">OTF ↓</a><a class="file" download href="MOSES-Regular.woff2">WOFF2 ↓</a></div>
+<details style="margin-bottom:14px"><summary>ההורדה לא התחילה?</summary><div class="row"><a download href="MOSES-Regular.ttf">TTF ישיר</a><a download href="MOSES-Regular.otf">OTF ישיר</a><a download href="MOSES-Regular.woff2">WOFF2 ישיר</a></div></details>
 <button id="copy">העתקת קישור לפונט עבור AI</button> <output id="status"></output>
-<footer>עברית ללא ניקוד, ספרות וסימני פיסוק נבחרים. גרסה 1.0<br>© משה בכר · חינם לשימוש אישי. שימוש מסחרי או הפצה מחדש של הקבצים דורשים אישור מראש. <a href="https://github.com/moshe3434/MOSES">GitHub</a></footer>
+<details><summary>פרטיות וספירת שימוש</summary><small>האתר מבקש מגיטהאב קובץ ספירה קטן לכל פתיחה, לחיצה להורדה, יצירת תמונה והעתקת קישור. המונים ציבוריים ומצטברים. הטקסט והתמונה נשארים במכשיר. אפשר לחזור להורדה ישירה אם גיטהאב אינה זמינה. <a href="stats.html">לצפייה בנתונים</a></small></details><footer>עברית ללא ניקוד, ספרות וסימני פיסוק נבחרים. גרסה 1.0<br>© משה בכר · חינם לשימוש אישי. שימוש מסחרי או הפצה מחדש של הקבצים דורשים אישור מראש. <a href="https://github.com/moshe3434/MOSES">GitHub</a></footer>
 <dialog><button id="close">סגירה</button><img alt="התמונה שלכם"><a class="file main" download="MOSES.png" id="png">הורדה</a><p>בנייד אפשר גם ללחוץ לחיצה ארוכה על התמונה ולשמור אותה.</p></dialog>
 <script>
 const $=id=>document.getElementById(id),p=$('paper'),r=$('size'),d=document.querySelector('dialog'),statusEl=$('status');
 let i=0;const samples=['שבת שלום ומבורך','יש דברים בחיים שנשארים איתנו לתמיד.','ניפגש ביום שישי בשעה 15:45?',p.value];
 function fit(){p.style.height='auto';p.style.height=Math.max(218,p.scrollHeight+4)+'px'}
-r.value=innerWidth>540?46:36;r.oninput=()=>{p.style.fontSize=r.value+'px';$('n').textContent=r.value;fit()};r.oninput();document.fonts.ready.then(fit);onresize=fit;p.oninput=fit;
+r.value=innerWidth>540?46:36;const release='https://github.com/moshe3434/MOSES/releases/download/v1.0.0/';
+function count(key){
+ try{fetch(release+'count-'+key+'.txt',{mode:'no-cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{})}catch{}
+}
+document.querySelectorAll('a.file[download]').forEach(a=>{
+ if(a.id==='png')return;
+ const name=a.getAttribute('href');
+ a.href=release+name;
+ a.addEventListener('click',()=>count('click-'+name.split('.').pop()));
+});
+$('png').addEventListener('click',()=>count('png'));
+function opened(){if(document.visibilityState==='visible'){document.removeEventListener('visibilitychange',opened);count('visit')}}
+document.addEventListener('visibilitychange',opened);opened();
+r.oninput=()=>{p.style.fontSize=r.value+'px';$('n').textContent=r.value;fit()};r.oninput();document.fonts.ready.then(fit);onresize=fit;p.oninput=fit;
 $('clear').onclick=()=>{p.value='';fit();p.focus()};$('sample').onclick=()=>{p.value=samples[i++%samples.length];fit()};
 document.querySelectorAll('.dot').forEach(b=>b.onclick=()=>{document.querySelectorAll('.dot').forEach(x=>x.setAttribute('aria-pressed',x===b));p.style.color=b.style.getPropertyValue('--ink')});
-$('copy').onclick=async()=>{const url='https://moshe3434.github.io/MOSES/MOSES-Regular.ttf';try{await navigator.clipboard.writeText(url);statusEl.textContent='הקישור הועתק'}catch{prompt('העתיקו את הקישור',url)}};
+$('copy').onclick=async()=>{const url='https://moshe3434.github.io/MOSES/MOSES-Regular.ttf';try{await navigator.clipboard.writeText(url);statusEl.textContent='הקישור הועתק';count('copy')}catch{prompt('העתיקו את הקישור',url)}};
 $('close').onclick=()=>d.close();
 $('save').onclick=async()=>{if(!p.value.trim())return p.focus();await document.fonts.ready;
 const c=document.createElement('canvas'),g=c.getContext('2d'),s=+r.value,w=p.clientWidth,lines=[];
 function setup(){g.font=s+'px MOSES, sans-serif';g.direction='rtl';g.textAlign='right'}setup();
 for(const part of p.value.split('\n')){let line='';for(let word of part.split(' ')){if(line&&g.measureText(line+' '+word).width>w*.87){lines.push(line);line=''}if(line)line+=' ';for(const char of word){if(g.measureText(line+char).width>w*.87){lines.push(line);line=''}line+=char}}lines.push(line)}
-let h=(lines.length*1.75+1.4)*s,k=Math.min(3,12000/h);c.width=Math.ceil(w*k);c.height=Math.ceil(h*k);g.scale(k,k);setup();g.fillStyle='#fffefa';g.fillRect(0,0,w+1,h+1);g.fillStyle=getComputedStyle(p).color;lines.forEach((line,j)=>g.fillText(line,w*.94,(1.8+1.75*j)*s));$('png').href=document.querySelector('img').src=c.toDataURL();d.showModal()};
+let h=(lines.length*1.75+1.4)*s,k=Math.min(3,12000/h);c.width=Math.ceil(w*k);c.height=Math.ceil(h*k);g.scale(k,k);setup();g.fillStyle='#fffefa';g.fillRect(0,0,w+1,h+1);g.fillStyle=getComputedStyle(p).color;lines.forEach((line,j)=>g.fillText(line,w*.94,(1.8+1.75*j)*s));$('png').href=document.querySelector('img').src=c.toDataURL();d.showModal();count("image")};
 </script></html>
