@@ -1,0 +1,17 @@
+@font-face {
+  font-family: "MOSES";
+  src: url("./MOSES-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+.moses {
+  font-family: "MOSES", sans-serif;
+  font-weight: 400;
+  font-kerning: normal;
+  font-feature-settings: "calt" 1;
+  line-height: 1.75;
+}
+.moses.round-shin {font-feature-settings:"calt" 1,"ss01" 1}
+.moses.tall-lamed {font-feature-settings:"calt" 1,"ss02" 1}
+.moses.round-shin.tall-lamed {font-feature-settings:"calt" 1,"ss01" 1,"ss02" 1}
