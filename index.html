@@ -5,6 +5,16 @@
 <link rel="stylesheet" href="MOSES.css">
 <style>
 *{box-sizing:border-box}body{background:#f7f4eb;color:#163a39;font:17px/1.5 Arial,sans-serif;margin:0 auto;padding:0 5% 40px;max-width:1050px}header,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;padding:22px 0;border-bottom:1px solid #b9c4bb;font-size:15px}b{font:bold 26px Georgia;letter-spacing:5px}h1{font-size:clamp(26px,5vw,42px);margin:26px 0 14px;letter-spacing:-1px}section{border:1px solid #c8c5b7;background:#fffefa;border-radius:19px;overflow:hidden;box-shadow:0 6px 18px #44331107}textarea.moses{resize:vertical;display:block;width:100%;height:252px;background:transparent;border:0;padding:18px 6%;font-size:42px;color:#183738;outline-offset:-4px}nav{border-top:1px solid #e0ded3;padding:14px 5%;justify-content:space-between}input{accent-color:#18534d;width:105px}button,a{font:inherit;color:inherit;cursor:pointer}button,.file{border:1px solid #aebbb3;border-radius:30px;background:transparent;padding:8px 16px;text-decoration:none}button:hover,.file:hover{background:#e3e9e1}.dot{background:var(--ink)!important;width:25px;height:25px;padding:0;border:0}.dot[aria-pressed=true]{outline:1px solid;outline-offset:3px}.main,.main:hover{background:#184743;color:white;border-color:#184743}.plain{padding:4px;border:0;text-decoration:underline;font-size:15px}.row{margin:16px 0;gap:9px}small,footer{color:#546461;font-size:15px}footer{border-top:1px solid #c8c5b7;margin-top:26px;padding-top:16px}h2{font-size:22px;margin:24px 0 4px}label{display:flex;align-items:center;gap:7px}img{width:100%;display:block;margin:14px 0 24px}dialog{width:min(92%,650px);border:0;border-radius:18px;color:inherit}dialog::backdrop{background:#11252599}output{font-size:15px}@media(max-width:540px){nav{gap:16px}input{width:75px}button,.file{padding:8px 12px}textarea.moses{font-size:36px}header{font-size:14px}b{font-size:22px}}
+#android{margin:24px 0;padding:clamp(16px,4vw,26px);scroll-margin-top:16px}
+#android h2{margin:0}#android p{margin:6px 0 14px}
+#android .beta{display:inline-block;color:#814922;background:#f7eddf;border-radius:20px;padding:3px 12px;font-size:14px}
+#android .mobile-download{display:inline-block;padding:10px 18px;border-radius:28px;text-decoration:none;text-align:center}
+#android .mobile-download:hover{background:#28635a}
+#android details{border-top:1px solid #e0ded3;margin-top:18px;padding-top:12px}
+#android summary{cursor:pointer;font-weight:bold;padding:5px 0}
+#android ol{padding-inline-start:1.4em}#android li{margin:9px 0}
+#android small{display:block;margin-top:10px;overflow-wrap:anywhere}
+@media(max-width:540px){#android .mobile-download{width:100%}}
 </style>
 <header>כתב היד של משה בכר<b>MOSES</b></header>
 <h1><label for="paper">מה בא לכם לכתוב?</label></h1>
@@ -15,11 +25,29 @@
 <div class="row"><button class="main" id="save">שמירת תמונה</button><button id="sample">עוד דוגמה</button></div>
 <small>התמונה נוצרת במכשיר שלכם. אפשר לשלוח אותה בכל צ׳אט.</small>
 <h2>הורדת הפונט</h2>
+<a href="#android">לגרסת אנדרואיד ולמדריך ההתקנה ↓</a><br>
 <small>להתקנה ביישום תומך בחרו TTF או OTF. לאתר בחרו WOFF2.</small>
 <div class="row"><a class="file main" download href="MOSES-Regular.ttf">TTF ↓</a><a class="file" download href="MOSES-Regular.otf">OTF ↓</a><a class="file" download href="MOSES-Regular.woff2">WOFF2 ↓</a></div>
 <details style="margin-bottom:14px"><summary>ההורדה לא התחילה?</summary><div class="row"><a download href="MOSES-Regular.ttf">TTF ישיר</a><a download href="MOSES-Regular.otf">OTF ישיר</a><a download href="MOSES-Regular.woff2">WOFF2 ישיר</a></div></details>
 <button id="copy">העתקת קישור לפונט עבור AI</button> <output id="status"></output>
-<details><summary>פרטיות וספירת שימוש</summary><small>האתר מבקש מגיטהאב קובץ ספירה קטן לכל פתיחה, לחיצה להורדה, יצירת תמונה והעתקת קישור. המונים ציבוריים ומצטברים. הטקסט והתמונה נשארים במכשיר. אפשר לחזור להורדה ישירה אם גיטהאב אינה זמינה. <a href="stats.html">לצפייה בנתונים</a></small></details><footer>עברית ללא ניקוד, ספרות וסימני פיסוק נבחרים. גרסה 1.0<br>© משה בכר · חינם לשימוש אישי. שימוש מסחרי או הפצה מחדש של הקבצים דורשים אישור מראש. <a href="https://github.com/moshe3434/MOSES">GitHub</a></footer>
+<section id="android" aria-labelledby="mobile-title">
+<div class="row" style="margin:0"><h2 id="mobile-title">כתב היד לאנדרואיד</h2><span class="beta" dir="ltr">MOSES Mobile · Beta 3</span></div>
+<p>גרסת ניסיון למסכים קטנים עם קו מעט עבה יותר וספרות גדולות יותר. התצוגה בראש העמוד מציגה את הגרסה המקורית.</p>
+<a class="main mobile-download" href="MOSES-Mobile-Beta3.ttf" download="MOSES-Mobile-Beta3.ttf">הורדה לאנדרואיד (TTF) ↓</a>
+<small>נבדקה על <bdi>POCO X5 Pro 5G</bdi> עם <bdi>HyperOS 2</bdi> ו־<bdi>Android 14</bdi>. ההתקנה כגופן מערכת תלויה בדגם ובגרסה. טרם נבדקה בגלקסי.</small>
+<details><summary>איך מתקינים ומחזירים את הגופן הקודם?</summary>
+<ol>
+<li>הורידו את הקובץ <bdi>MOSES-Mobile-Beta3.ttf</bdi> וחפשו אותו בתיקיית ההורדות. אם ההורדה מתוך אפליקציה לא מתחילה, פתחו את העמוד בדפדפן המכשיר.</li>
+<li><strong>לשימוש בעיצוב או במסמך</strong> פתחו יישום שתומך בייבוא גופנים, בחרו בהוספת גופן ובחרו בקובץ שהורדתם. הגופן יהיה זמין בתוך היישום.</li>
+<li><strong>לשינוי גופן המערכת בשיאומי או ב־POCO</strong> בניסוי השתמשנו ב־<a href="https://play.google.com/store/apps/details?id=com.htetznaing.zfont2" dir="ltr">zFont 3</a>, יישום צד שלישי. פתחו בו את קובץ ה־TTF, הקלידו כמה מילים בעברית בתצוגה המקדימה ולחצו על סימן האישור. עקבו אחר ההנחיות לדגם שלכם.</li>
+<li>אם נפתחת רשימת גופנים, בחרו בגופן שייבאתם ולחצו על החלה. נסו תחילה גודל S ובדקו שהעברית והשעות נוחות לקריאה.</li>
+</ol>
+<p><strong>התבקשתם להפעיל Shizuku או ניפוי באגים?</strong> אלו הרשאות מתקדמות. אם אינכם מכירים אותן, מומלץ לעצור ולהשתמש בפונט בתוך יישום תומך.</p>
+<p><strong>לחזרה לגופן המקורי</strong> חפשו ״גופנים״ בהגדרות המכשיר, בחרו ב״ברירת מחדל״ (Default) או בגופן הקודם והחילו אותו.</p>
+<small>שינוי הגופן במכשיר משפיע רק על התצוגה אצלכם. כדי שגם אחרים יראו את הכתב בצ׳אט, אפשר לשמור תמונה בראש העמוד ולשלוח אותה.</small>
+</details>
+</section>
+<details><summary>פרטיות וספירת שימוש</summary><small>האתר מבקש מגיטהאב קובץ ספירה קטן לכל פתיחה, לחיצה להורדה, יצירת תמונה והעתקת קישור. הורדת גרסת האנדרואיד ישירה ואינה נכללת במונים. המונים ציבוריים ומצטברים. הטקסט והתמונה נשארים במכשיר. אפשר לחזור להורדה ישירה אם גיטהאב אינה זמינה. <a href="stats.html">לצפייה בנתונים</a></small></details><footer>עברית ללא ניקוד, ספרות וסימני פיסוק נבחרים. גרסה 1.0<br>© משה בכר · חינם לשימוש אישי. שימוש מסחרי או הפצה מחדש של הקבצים דורשים אישור מראש. <a href="https://github.com/moshe3434/MOSES">GitHub</a></footer>
 <dialog><button id="close">סגירה</button><img alt="התמונה שלכם"><a class="file main" download="MOSES.png" id="png">הורדה</a><p>בנייד אפשר גם ללחוץ לחיצה ארוכה על התמונה ולשמור אותה.</p></dialog>
 <script>
 const $=id=>document.getElementById(id),p=$('paper'),r=$('size'),d=document.querySelector('dialog'),statusEl=$('status');
